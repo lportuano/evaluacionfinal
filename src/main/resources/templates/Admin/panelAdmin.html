@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador - SportZone</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.3.0/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div class="container mx-auto p-4">
+    <header class="flex justify-between items-center mb-10 bg-white p-6 rounded-lg shadow-sm">
+        <h2 class="text-3xl font-extrabold text-gray-800">Panel de Control <span class="text-blue-600">Admin</span></h2>
+        <form th:action="@{/logout}" method="POST">
+            <button type="submit" class="text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5">
+                Cerrar sesión
+            </button>
+        </form>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <a th:href="@{/instalaciones}" class="flex items-center justify-center p-4 bg-blue-500 text-white rounded-lg shadow hover:bg-blue-600 transition">
+            <span class="font-bold">Gestionar Instalaciones</span>
+        </a>
+        <a th:href="@{/reservas}" class="flex items-center justify-center p-4 bg-emerald-500 text-white rounded-lg shadow hover:bg-emerald-600 transition">
+            <span class="font-bold">Gestionar Reservas</span>
+        </a>
+        <a th:href="@{/usuarios}" class="flex items-center justify-center p-4 bg-purple-500 text-white rounded-lg shadow hover:bg-purple-600 transition">
+            <span class="font-bold">Gestionar Usuarios</span>
+        </a>
+    </div>
+
+    <section class="mb-12 bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="bg-gray-800 p-4">
+            <h3 class="text-xl font-bold text-white">Usuarios Registrados</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left text-gray-500">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3">ID</th>
+                    <th class="px-6 py-3">Nombre</th>
+                    <th class="px-6 py-3">Email</th>
+                    <th class="px-6 py-3">Rol</th>
+                    <th class="px-6 py-3 text-center">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="usuario : ${usuarios}" class="bg-white border-b hover:bg-gray-50">
+                    <td th:text="${usuario.id}" class="px-6 py-4 font-medium text-gray-900"></td>
+                    <td th:text="${usuario.nombre}" class="px-6 py-4"></td>
+                    <td th:text="${usuario.email}" class="px-6 py-4"></td>
+                    <td class="px-6 py-4">
+                        <span th:text="${usuario.role}"
+                              th:classappend="${usuario.role == 'ADMIN' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}"
+                              class="text-xs font-semibold px-2.5 py-0.5 rounded"></span>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                        <a th:href="@{/usuarios/eliminar/{id}(id=${usuario.id})}" class="font-medium text-red-600 hover:underline">Eliminar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="mb-12 bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="bg-blue-800 p-4">
+            <h3 class="text-xl font-bold text-white">Instalaciones Deportivas</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left text-gray-500">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3">ID</th>
+                    <th class="px-6 py-3">Nombre</th>
+                    <th class="px-6 py-3">Capacidad</th>
+                    <th class="px-6 py-3 text-center">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="ins : ${instalaciones}" class="bg-white border-b hover:bg-gray-50">
+                    <td th:text="${ins.id}" class="px-6 py-4 font-medium text-gray-900"></td>
+                    <td th:text="${ins.nombre}" class="px-6 py-4"></td>
+                    <td th:text="${ins.capacidad}" class="px-6 py-4"></td>
+                    <td class="px-6 py-4 text-center">
+                        <a th:href="@{/instalaciones/eliminar/{id}(id=${ins.id})}" class="text-red-600 hover:underline">Eliminar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="bg-emerald-800 p-4">
+            <h3 class="text-xl font-bold text-white">Historial de Reservas</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left text-gray-500">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3">Fecha</th>
+                    <th class="px-6 py-3">Usuario</th>
+                    <th class="px-6 py-3">Instalación</th>
+                    <th class="px-6 py-3">Precio</th>
+                    <th class="px-6 py-3 text-center">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="res : ${reservas}" class="bg-white border-b hover:bg-gray-50">
+                    <td th:text="${#dates.format(res.fecha, 'dd/MM/yyyy')}" class="px-6 py-4"></td>
+                    <td th:text="${res.usuario.nombre}" class="px-6 py-4"></td>
+                    <td th:text="${res.instalacion.nombre}" class="px-6 py-4"></td>
+                    <td th:text="'$' + ${res.precio}" class="px-6 py-4 font-bold text-green-600"></td>
+                    <td class="px-6 py-4 text-center">
+                        <a th:href="@{/reservas/eliminar/{id}(id=${res.id})}" class="text-red-600 hover:underline">Cancelar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@2.3.0/dist/flowbite.min.js"></script>
+</body>
+</html>

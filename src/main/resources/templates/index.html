@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportZone - Sistema de Reservas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.3.0/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+<nav class="bg-blue-700 text-white shadow-lg border-b border-blue-800">
+    <div class="container mx-auto flex justify-between items-center p-4">
+        <a th:href="@{/}" class="text-2xl font-extrabold tracking-tight">SportZone</a>
+
+        <div class="flex items-center space-x-4">
+            <a th:href="@{/}" class="hover:text-blue-200 transition font-medium">Inicio</a>
+
+            <div sec:authorize="isAnonymous()" class="flex space-x-2">
+                <a th:href="@{/login}" class="px-4 py-2 hover:bg-blue-600 rounded-lg transition">Iniciar Sesión</a>
+                <a th:href="@{/registro}" class="px-4 py-2 bg-white text-blue-700 font-bold rounded-lg hover:bg-gray-100 transition shadow-sm">Registrarse</a>
+            </div>
+
+            <div sec:authorize="isAuthenticated()" class="flex items-center space-x-4">
+                <a sec:authorize="hasAuthority('ADMIN')" th:href="@{/admin}" class="text-yellow-300 font-bold hover:underline">Panel Admin</a>
+                <span class="text-blue-100 italic" sec:authentication="name">Usuario</span>
+                <form th:action="@{/logout}" method="POST" class="inline">
+                    <button type="submit" class="text-sm bg-blue-800 px-3 py-1 rounded hover:bg-red-600 transition">Salir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<header class="bg-blue-600 py-16 text-white text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Reserva tu espacio deportivo</h1>
+    <p class="text-xl text-blue-100">Fácil, rápido y seguro. Gestiona tus entrenamientos en un clic.</p>
+</header>
+
+<main id="reservas" class="container mx-auto py-12 px-4">
+    <div class="flex justify-between items-center mb-10">
+        <h2 class="text-3xl font-bold text-gray-800">Instalaciones Disponibles</h2>
+        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full"
+              th:text="${instalaciones.size() + ' espacios encontrados'}"></span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div th:each="ins : ${instalaciones}" class="bg-white rounded-2xl shadow-md border border-gray-100 hover:shadow-2xl transition-shadow duration-300 flex flex-col">
+            <div class="h-48 bg-gray-200 rounded-t-2xl flex items-center justify-center overflow-hidden">
+                <svg class="w-20 h-20 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2" th:text="${ins.nombre}">Cancha</h3>
+
+                <div class="flex items-center text-gray-500 mb-4">
+                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path></svg>
+                    <span th:text="'Capacidad: ' + ${ins.capacidad} + ' personas'"></span>
+                </div>
+
+                <p class="text-gray-600 text-sm mb-6 flex-grow" th:text="${ins.descripcion}">Descripción de la instalación...</p>
+
+                <div class="border-t pt-4 flex items-center justify-between mt-auto">
+                    <span class="text-lg font-extrabold text-blue-700">Abierto</span>
+                    <a th:href="@{/reservas/formulario(id=${ins.id})}"
+                       class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                        Reservar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="bg-gray-800 text-gray-400 py-8 mt-12">
+    <div class="container mx-auto text-center">
+        <p>&copy; 2024 SportZone. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@2.3.0/dist/flowbite.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario - SportZone</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.3.0/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+<nav class="bg-blue-600 text-white p-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+        <a th:href="@{/}" class="text-2xl font-bold tracking-tight">SportZone</a>
+        <div>
+            <a th:href="@{/}" class="px-4 hover:text-blue-200 transition">Inicio</a>
+            <a th:href="@{/login}" class="px-4 border-l hover:text-blue-200 transition">Iniciar Sesión</a>
+        </div>
+    </div>
+</nav>
+
+<section class="container mx-auto py-12 max-w-md px-4">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold text-gray-800">Crea tu cuenta</h2>
+        <p class="text-gray-600 mt-2">Únete a nuestra comunidad deportiva</p>
+    </div>
+
+    <form th:action="@{/registro/guardar}" th:object="${usuario}" method="POST" class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+
+        <div class="mb-5">
+            <label for="nombre" class="block mb-2 text-sm font-semibold text-gray-700">Nombre Completo</label>
+            <input type="text" id="nombre" th:field="*{nombre}" required
+                   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+                   placeholder="Juan Pérez" />
+        </div>
+
+        <div class="mb-5">
+            <label for="email" class="block mb-2 text-sm font-semibold text-gray-700">Correo Electrónico</label>
+            <input type="email" id="email" th:field="*{email}" required
+                   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+                   placeholder="correo@ejemplo.com" />
+            <p th:if="${errorEmail}" class="text-red-500 text-xs mt-1">Este correo ya está registrado.</p>
+        </div>
+
+        <div class="mb-6">
+            <label for="password" class="block mb-2 text-sm font-semibold text-gray-700">Contraseña</label>
+            <input type="password" id="password" th:field="*{password}" required
+                   class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+                   placeholder="••••••••" />
+        </div>
+
+        <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-blue-200 transition duration-200">
+            Registrarse ahora
+        </button>
+
+        <p class="text-center text-sm text-gray-500 mt-6">
+            ¿Ya tienes una cuenta?
+            <a th:href="@{/login}" class="text-blue-600 font-semibold hover:underline">Inicia sesión aquí</a>
+        </p>
+    </form>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@2.3.0/dist/flowbite.min.js"></script>
+</body>
+</html>
